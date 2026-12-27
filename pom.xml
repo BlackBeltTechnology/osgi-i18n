@@ -586,6 +586,7 @@
                             <Import-Package>
                                 !lombok,
                                 javax.annotation;version="[1.0,2)",
+                                com.google.common.*;version="[30.0,34)",
                                 *
                             </Import-Package>
                             <!-- <Include-Resource>{maven-resources}</Include-Resource> -->
