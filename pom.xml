@@ -71,7 +71,7 @@
         <reflections.version>0.9.10</reflections.version>
 
         <hamcrest.version>2.0.0.0</hamcrest.version>
-        <mockito.version>3.0.0</mockito.version>
+        <mockito.version>5.25.0</mockito.version>
         <felix-scr-annotations.version>1.12.0</felix-scr-annotations.version>
         <functionaljava.version>4.3</functionaljava.version>
         <javassist.version>3.19.0-GA</javassist.version>
@@ -89,7 +89,7 @@
         <findbugs.annotations.version>3.0.1</findbugs.annotations.version>
         <qa.failOnError>true</qa.failOnError>
 
-        <lombok.version>1.18.34</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <slf4j.version>1.7.25</slf4j.version>
         <junit.version>4.12</junit.version>
 
@@ -109,7 +109,7 @@
         <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
         <sonar.language>java</sonar.language>
         <sonar.java.source>${java.version}</sonar.java.source>
-        <jacoco.version>0.8.12</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
     </properties>
 
 
@@ -192,7 +192,7 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
-            <version>3.0.0</version>
+            <version>5.25.0</version>
             <scope>test</scope>
         </dependency>
 
@@ -352,6 +352,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.7.0</version>
                 <configuration>
+                    <proc>full</proc>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
                 </configuration>
@@ -689,6 +690,7 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.7.0</version>
                     <configuration>
+                        <proc>full</proc>
                         <source>11</source>
                         <target>11</target>
                     </configuration>

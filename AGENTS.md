@@ -50,15 +50,15 @@ osgi-i18n/
 - **Java 1.8** — source/target compatibility level
 - **OSGi R6** (6.0.0) — core framework, Declarative Services 1.3, Metatype annotations
 - **Google Guava** (30.0-jre) — `LoadingCache` for lazy locale-based resolver caching (max 500 entries)
-- **Lombok** (1.18.34) — `@Slf4j` logging, boilerplate reduction; excluded from bundle imports via `!lombok`
+- **Lombok** (1.18.48) — `@Slf4j` logging, boilerplate reduction; excluded from bundle imports via `!lombok`
 
 ### Build & Quality
 - **Maven** with Wrapper (targets Java 21 runtime)
 - **maven-bundle-plugin** (5.1.2) — OSGi bundle packaging
 - **JUnit 4** (4.12) + **JUnit Jupiter** (5.6.2) — unit testing
-- **Mockito** (3.0.0) — mocking framework
+- **Mockito** (5.25.0) — mocking framework
 - **hu.blackbelt.osgi.utils:osgi-test** (1.0.10) — `MockOsgi` utility for setting `@Reference` fields in tests
-- **JaCoCo** (0.8.12) — code coverage reporting
+- **JaCoCo** (0.8.16) — code coverage reporting
 - **Checkstyle** (8.10), **PMD** (6.3.0), **FindBugs** (3.0.1) — static analysis (configured in parent POM)
 - **SonarQube** — quality metrics integration
 
