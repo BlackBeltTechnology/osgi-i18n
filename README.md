@@ -216,9 +216,9 @@ graph LR
 | Java | 1.8 (source) / 21 (runtime) | Language level |
 | OSGi | R6 (6.0.0) | Service registry, bundle lifecycle |
 | Guava | 30.0-jre | `LoadingCache` for locale-based resolver caching |
-| Lombok | 1.18.34 | `@Slf4j`, boilerplate reduction |
+| Lombok | 1.18.48 | `@Slf4j`, boilerplate reduction |
 | JUnit | 4.12 | Unit testing |
-| Mockito | 3.0.0 | Mocking in tests |
+| Mockito | 5.25.0 | Mocking in tests |
 | Maven Bundle Plugin | 5.1.2 | OSGi bundle packaging |
 
 ## License
