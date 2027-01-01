@@ -1,6 +1,12 @@
 package hu.blackbelt.osgi.i18n.resourcebundle.utils;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public final class SimpleParameterTemplater {
+
+    private static final Pattern PLACEHOLDER = Pattern.compile("\\{(0|[1-9]\\d{0,3})}");
+
     private SimpleParameterTemplater() {
     }
 
@@ -14,19 +20,19 @@ public final class SimpleParameterTemplater {
         return template;
     }
 
-    public static String templateMessage(String tmpl, Object...args) {
-        String template = tmpl;
-        if (args != null) {
-            for (int i = 0; i < args.length; i++) {
-                String value = args[i] == null ? "null" : args[i].toString();
-                String replacedPattern = null;
-                replacedPattern = "\\{" + i + "\\}";
-                if (replacedPattern != null) {
-                    template = template.replaceAll(replacedPattern, value == null ? "" : value);
-                }
-            }
+    /** Replaces {0}, {1}, ... with the parameters, exactly as they are. A placeholder without a parameter stays. */
+    public static String templateMessage(String template, Object...args) {
+        if (args == null) {
+            return template;
         }
-        return template;
+        // one pass, so that a placeholder in a parameter is not replaced
+        Matcher placeholder = PLACEHOLDER.matcher(template);
+        StringBuffer message = new StringBuffer();
+        while (placeholder.find()) {
+            int index = Integer.parseInt(placeholder.group(1));
+            placeholder.appendReplacement(message, Matcher.quoteReplacement(index < args.length ? "" + args[index] : placeholder.group()));
+        }
+        return placeholder.appendTail(message).toString();
     }
 
 }
