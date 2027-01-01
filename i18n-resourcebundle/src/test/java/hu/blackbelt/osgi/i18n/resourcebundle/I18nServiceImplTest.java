@@ -83,6 +83,7 @@ public class I18nServiceImplTest {
         assertEquals("The message is test_String(C:\\temp)", msg.test_String("C:\\temp"));
         assertEquals("The message is test_String(null)", msg.test_String(null));
         assertEquals("The message is test_2param({1},2)", msg.test_2param("{1}", 2));
+        assertEquals("{01} b", SimpleParameterTemplater.templateMessage("{01} {1}", "a", "b"));
         assertEquals("US$1 {2}", SimpleParameterTemplater.templateMessage("US$1 {2}", "a", "b"));
     }
 

@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 public final class SimpleParameterTemplater {
 
-    private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\d{1,4})}");
+    private static final Pattern PLACEHOLDER = Pattern.compile("\\{(0|[1-9]\\d{0,3})}");
 
     private SimpleParameterTemplater() {
     }
@@ -26,10 +26,13 @@ public final class SimpleParameterTemplater {
             return template;
         }
         // one pass, so that a placeholder in a parameter is not replaced
-        return PLACEHOLDER.matcher(template).replaceAll(placeholder -> {
+        Matcher placeholder = PLACEHOLDER.matcher(template);
+        StringBuffer message = new StringBuffer();
+        while (placeholder.find()) {
             int index = Integer.parseInt(placeholder.group(1));
-            return Matcher.quoteReplacement(index < args.length ? "" + args[index] : placeholder.group());
-        });
+            placeholder.appendReplacement(message, Matcher.quoteReplacement(index < args.length ? "" + args[index] : placeholder.group()));
+        }
+        return placeholder.appendTail(message).toString();
     }
 
 }
