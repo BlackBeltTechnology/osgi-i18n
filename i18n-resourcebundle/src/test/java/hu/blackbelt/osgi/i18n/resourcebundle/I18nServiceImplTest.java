@@ -13,10 +13,15 @@ import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceRegistration;
 
 import java.util.Dictionary;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 public class I18nServiceImplTest {
 
@@ -73,6 +78,25 @@ public class I18nServiceImplTest {
         assertHungarian();
         Mockito.when(localeProviderMock.getLocale()).thenReturn(Optional.of(new Locale("en", "US")));
         assertEnglish();
+    }
+
+    @Test
+    public void testWithoutOsgi() {
+        Map<Class<?>, Object> published = new HashMap<>();
+        I18nServiceImpl service = new I18nServiceImpl() {
+            @Override
+            protected <T> Runnable publish(Class<T> clazz, T messages) {
+                published.put(clazz, messages);
+                return () -> published.remove(clazz);
+            }
+        };
+        FooMessages messages = service.register(FooMessages.class, () -> new Locale("hu"));
+        assertSame(messages, published.get(FooMessages.class));
+        assertEquals("Egy üzenet test_String(a)", messages.test_String("a"));
+        assertEquals("Egy üzenet test_String(a)", service.format("test_String", "a"));
+        service.unregister(FooMessages.class);
+        assertTrue(published.isEmpty());
+        assertNull(service.format("test_String", "a"));
     }
 
     public void assertHungarian() {
