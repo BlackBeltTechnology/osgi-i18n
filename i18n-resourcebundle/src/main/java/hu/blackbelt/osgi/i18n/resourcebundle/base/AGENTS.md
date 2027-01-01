@@ -4,4 +4,4 @@ Dynamic-proxy handler that turns interface method calls into localized messages.
 
 | File | Purpose |
 | --- | --- |
-| `InterfaceMessageTemplaterInvocationHandler.java` | `InvocationHandler` for message interfaces. A non-`String` return type gives an error string, not an exception. `getAnnotation` and `getAnnotations` compare against `Class` objects, so `getAnnotations` never matches. Resolves by method name, or by the key argument for `MessageByKey` methods. |
+| `InterfaceMessageTemplaterInvocationHandler.java` | `InvocationHandler` for message interfaces. A non-`String` return type makes `invoke` return an error string, so calling a proxy method of such a type (also hashCode) throws ClassCastException. `getAnnotations` compares `getClass()` of both sides and never matches. Resolves by method name, or by the key argument for `MessageByKey` methods. |

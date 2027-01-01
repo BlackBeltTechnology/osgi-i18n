@@ -9,6 +9,6 @@ Public i18n API: service interfaces, the SPI for locales and streams, and the an
 | `LocaleProvider.java` | Single-method SPI `Optional<Locale> getLocale()`. The i18n service impls inject it as an optional reference. |
 | `Message.java` | Method annotation with `value()` (default template) and `key()` (message key to look up). A non-empty `key()` replaces `value()` with the lookup result, even when that result is null. |
 | `MessageByEnum.java` | Marker annotation with no members. Its Javadoc is copied from `MessageByKey` and describes a `String` key and `Object[]` arguments. |
-| `MessageByKey.java` | Marker annotation: the method takes `String key` and `Object[]` parameters, and the key argument is resolved instead of the method name. Bad arguments return an error string, not an exception. |
+| `MessageByKey.java` | Marker annotation: the method takes `String key` and `Object[]` parameters, and the key argument is resolved instead of the method name. A single argument or wrong argument types return an error string; a method without parameters throws NullPointerException. |
 | `MessageResolver.java` | Interface `String get(String key)`, returns a template or null. The Javadoc says the locale is chosen by the owner of the resolver. |
 | `MessageStreamLoader.java` | SPI `InputStream load(String name)`. The contract does not say what happens when the resource is missing. The class LocalePropertiesFileLoader checks the result for null. |
