@@ -45,7 +45,7 @@ public class I18nServiceImpl implements I18nService {
 
     private Supplier<Locale> localeSupplier = () -> localeProvider != null && localeProvider.getLocale().isPresent() ? localeProvider.getLocale().get() : (defaultLocale != null ? defaultLocale : Locale.getDefault());
 
-    private final Map<Class, ServiceRegistration> registrationMap = Maps.newConcurrentMap();
+    private final Map<Class, Runnable> registrationMap = Maps.newConcurrentMap();
     private final Map<Class, MessageResolver> messageResolverMap = Maps.newConcurrentMap();
 
     @Activate
@@ -71,17 +71,28 @@ public class I18nServiceImpl implements I18nService {
                 new ClassAndRequestContextLocaleBasedMessageResolver(localeSupplier, clazz, messageStreamLoader, null);
         InvocationHandler invocationHandler = new InterfaceMessageTemplaterInvocationHandler(clazz, messageResolver);
         T proxy =  (T) Proxy.newProxyInstance(clazz.getClassLoader(), new Class[]{clazz}, invocationHandler);
-        registrationMap.put(clazz, context.registerService(clazz.getName(), proxy, new Hashtable<String, Object>()));
+        registrationMap.put(clazz, publish(clazz, proxy));
         messageResolverMap.put(clazz, messageResolver);
         return proxy;
     }
 
+    /**
+     * Makes the messages available to the components of the application: here as an OSGi service. Without OSGi a
+     * subclass overrides this, and {@link #activate} is not needed.
+     *
+     * @return withdraws the messages
+     */
+    protected <T> Runnable publish(Class<T> clazz, T messages) {
+        ServiceRegistration registration = context.registerService(clazz.getName(), messages, new Hashtable<String, Object>());
+        return registration::unregister;
+    }
+
     @Override
     public <T> void unregister(Class<T> clazz) {
-        ServiceRegistration registration = registrationMap.get(clazz);
+        Runnable withdraw = registrationMap.get(clazz);
         registrationMap.remove(clazz);
         messageResolverMap.remove(clazz);
-        registration.unregister();
+        withdraw.run();
     }
 
 
