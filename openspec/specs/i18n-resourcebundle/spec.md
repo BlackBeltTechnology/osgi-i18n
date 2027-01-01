@@ -119,6 +119,10 @@ Key classes and their relationships:
 - **WHEN** `templateMessage(template, (Object) null)` is called
 - **THEN** the result is `"Value: null"`
 
+#### Scenario: Special characters in a parameter
+- **WHEN** `templateMessage("Guest {0}", "US$100 {1}", "x")` is called
+- **THEN** it returns `"Guest US$100 {1}"`: a parameter appears exactly as given
+
 ### Requirement: ClassLoader fallback chain for resource loading
 
 `ClassLoaderBasedMessageStreamLoader` SHALL try multiple classloaders to find a properties file resource:

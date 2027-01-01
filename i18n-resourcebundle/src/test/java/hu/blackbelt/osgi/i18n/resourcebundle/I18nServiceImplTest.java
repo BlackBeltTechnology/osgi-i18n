@@ -2,6 +2,7 @@ package hu.blackbelt.osgi.i18n.resourcebundle;
 
 import hu.blackbelt.osgi.i18n.api.LocaleProvider;
 import hu.blackbelt.osgi.i18n.messages.FooMessages;
+import hu.blackbelt.osgi.i18n.resourcebundle.utils.SimpleParameterTemplater;
 import hu.blackbelt.osgi.utils.test.MockOsgi;
 import org.junit.Before;
 import org.junit.Test;
@@ -73,6 +74,16 @@ public class I18nServiceImplTest {
         assertHungarian();
         Mockito.when(localeProviderMock.getLocale()).thenReturn(Optional.of(new Locale("en", "US")));
         assertEnglish();
+    }
+
+    @Test
+    public void testParametersAreNotInterpreted() {
+        Mockito.when(localeProviderMock.getLocale()).thenReturn(Optional.of(new Locale("en", "US")));
+        assertEquals("The message is test_String(US$100)", msg.test_String("US$100"));
+        assertEquals("The message is test_String(C:\\temp)", msg.test_String("C:\\temp"));
+        assertEquals("The message is test_String(null)", msg.test_String(null));
+        assertEquals("The message is test_2param({1},2)", msg.test_2param("{1}", 2));
+        assertEquals("US$1 {2}", SimpleParameterTemplater.templateMessage("US$1 {2}", "a", "b"));
     }
 
     public void assertHungarian() {
