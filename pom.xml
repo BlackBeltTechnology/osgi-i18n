@@ -354,6 +354,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.7.0</version>
                 <configuration>
+                    <release>8</release>
                     <proc>full</proc>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
@@ -692,6 +693,7 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.7.0</version>
                     <configuration>
+                        <release>11</release>
                         <proc>full</proc>
                         <source>11</source>
                         <target>11</target>
